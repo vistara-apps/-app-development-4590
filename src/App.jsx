@@ -6,11 +6,14 @@ import Features from './components/Features';
 import Subscriptions from './components/Subscriptions';
 import Footer from './components/Footer';
 import OnboardingModal from './components/OnboardingModal';
+import { ToastContainer } from './components/Toast';
 import { UserProvider } from './context/UserContext';
 import { PropertyProvider } from './context/PropertyContext';
+import { useToast } from './hooks/useToast';
 
 function App() {
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const { toasts, removeToast } = useToast();
 
   useEffect(() => {
     // Check if user has completed onboarding
@@ -39,6 +42,8 @@ function App() {
           {showOnboarding && (
             <OnboardingModal onComplete={handleOnboardingComplete} />
           )}
+          
+          <ToastContainer toasts={toasts} onRemoveToast={removeToast} />
         </div>
       </PropertyProvider>
     </UserProvider>
